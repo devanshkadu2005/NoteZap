@@ -17,6 +17,10 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_17)
         }
 
+        androidResources {
+            enable = true
+        }
+
         withHostTestBuilder {}.configure {}
     }
 
@@ -26,6 +30,7 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.material3)
             implementation(compose.ui)
+            implementation(compose.components.resources)
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
         }
@@ -36,4 +41,8 @@ kotlin {
             implementation(libs.koin.android)
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "com.studynotes.app.resources"
 }
