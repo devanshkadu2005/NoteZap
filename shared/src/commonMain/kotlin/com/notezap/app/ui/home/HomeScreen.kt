@@ -17,20 +17,25 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.notezap.app.data.FakeData
-import com.notezap.app.data.SubjectUi
+import com.notezap.app.auth.AuthRepository
+import com.notezap.app.data.PageRepository
+import com.notezap.app.data.Ruling
+import com.notezap.app.data.SubjectEntity
+import com.notezap.app.data.SubjectRepository
 import com.notezap.app.theme.AppColors
 import com.notezap.app.theme.AppShape
 import com.notezap.app.theme.AppSpacing
@@ -42,16 +47,46 @@ import com.notezap.app.ui.components.AppCard
 import com.notezap.app.ui.components.AppTextField
 import com.notezap.app.ui.components.PaperSurface
 import com.notezap.app.ui.icons.AppIcons
+import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 
 @Composable
 fun HomeScreen(
     onSettings: () -> Unit,
     onSearch: () -> Unit,
-    onAddNote: () -> Unit,
     onSubjectClick: (String) -> Unit,
+    authRepository: AuthRepository = koinInject(),
+    subjectRepository: SubjectRepository = koinInject(),
+    pageRepository: PageRepository = koinInject(),
 ) {
     val fonts = appFontFamilies()
+    val scope = rememberCoroutineScope()
+    val user by authRepository.currentUser.collectAsState(initial = null)
+    val ownerId = user?.uid
+
+    if (ownerId == null) {
+        Box(modifier = Modifier.fillMaxSize().background(AppColors.paper1))
+        return
+    }
+
+    val subjects by remember(ownerId) { subjectRepository.observeSubjects(ownerId) }
+        .collectAsState(initial = emptyList())
+
     var quickNote by remember { mutableStateOf("") }
+    var showCreateSubject by remember { mutableStateOf(false) }
+    var subjectPendingDelete by remember { mutableStateOf<SubjectEntity?>(null) }
+
+    fun submitQuickNote() {
+        val text = quickNote.trim()
+        if (text.isEmpty()) return
+        scope.launch {
+            val unsorted =
+                subjects.firstOrNull { it.name == "Unsorted" }
+                    ?: subjectRepository.createSubject(ownerId, "Unsorted", "sage", "unsorted")
+            pageRepository.createPage(ownerId, unsorted.id, text, Ruling.LINED)
+            quickNote = ""
+        }
+    }
 
     Box(modifier = Modifier.fillMaxSize().background(AppColors.paper1)) {
         Box(
@@ -76,7 +111,11 @@ fun HomeScreen(
             ) {
                 IconTile(icon = AppIcons.Settings, contentDescription = "Settings", onClick = onSettings)
                 Row(horizontalArrangement = Arrangement.spacedBy(fluidDp(AppSpacing.gutter))) {
-                    IconTile(icon = AppIcons.NewSubject, contentDescription = "New subject", onClick = {})
+                    IconTile(
+                        icon = AppIcons.NewSubject,
+                        contentDescription = "New subject",
+                        onClick = { showCreateSubject = true },
+                    )
                     IconTile(icon = AppIcons.Search, contentDescription = "Search notes", onClick = onSearch)
                 }
             }
@@ -110,7 +149,7 @@ fun HomeScreen(
                         modifier =
                             Modifier
                                 .fillMaxSize()
-                                .clickable(onClick = onAddNote),
+                                .clickable(onClick = ::submitQuickNote),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(imageVector = AppIcons.Plus, contentDescription = "Add note", tint = AppColors.paper0)
@@ -132,11 +171,48 @@ fun HomeScreen(
                 verticalArrangement = Arrangement.spacedBy(AppSpacing.collectionRowGap),
                 modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
             ) {
-                items(FakeData.subjects) { subject ->
-                    SubjectCard(subject = subject, onClick = { onSubjectClick(subject.id) })
+                items(subjects, key = { it.id }) { subject ->
+                    SubjectCard(
+                        subject = subject,
+                        pageRepository = pageRepository,
+                        onClick = { onSubjectClick(subject.id) },
+                        onLongClick = { subjectPendingDelete = subject },
+                    )
                 }
             }
         }
+    }
+
+    if (showCreateSubject) {
+        CreateSubjectDialog(
+            onDismiss = { showCreateSubject = false },
+            onCreate = { name, colorToken, icon ->
+                scope.launch { subjectRepository.createSubject(ownerId, name, colorToken, icon) }
+                showCreateSubject = false
+            },
+        )
+    }
+
+    subjectPendingDelete?.let { subject ->
+        AlertDialog(
+            onDismissRequest = { subjectPendingDelete = null },
+            title = { Text("Delete ${subject.name}?") },
+            text = { Text("Its pages will no longer appear. This can't be undone.") },
+            confirmButton = {
+                Text(
+                    "Delete",
+                    modifier =
+                        Modifier.clickable {
+                            scope.launch { subjectRepository.deleteSubject(subject.id) }
+                            subjectPendingDelete = null
+                        },
+                    color = AppColors.penRed,
+                )
+            },
+            dismissButton = {
+                Text("Cancel", modifier = Modifier.clickable { subjectPendingDelete = null })
+            },
+        )
     }
 }
 
@@ -161,11 +237,20 @@ private fun IconTile(
 
 @Composable
 private fun SubjectCard(
-    subject: SubjectUi,
+    subject: SubjectEntity,
+    pageRepository: PageRepository,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
 ) {
     val fonts = appFontFamilies()
-    AppCard(onClick = onClick, modifier = Modifier.aspectRatio(1.12f)) {
+    val pages by remember(subject.id) { pageRepository.observePages(subject.id) }
+        .collectAsState(initial = emptyList())
+
+    AppCard(
+        onClick = onClick,
+        onLongClick = onLongClick,
+        modifier = Modifier.aspectRatio(1.12f),
+    ) {
         Column(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.SpaceBetween,
@@ -179,37 +264,24 @@ private fun SubjectCard(
                     modifier =
                         Modifier
                             .size(40.dp)
-                            .background(subject.tint, RoundedCornerShape(AppShape.radiusSmall)),
+                            .background(
+                                SubjectPalette.colorFor(subject.colorToken),
+                                RoundedCornerShape(AppShape.radiusSmall),
+                            ),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(imageVector = subject.icon, contentDescription = null, tint = AppColors.ink0)
-                }
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(
-                        text = subject.noteCountLabel,
-                        color = AppColors.ink2,
-                        fontFamily = fonts.mono,
-                        fontSize = fluidSp(AppTypeScale.sMinus1),
+                    Icon(
+                        imageVector = SubjectPalette.iconFor(subject.icon),
+                        contentDescription = null,
+                        tint = AppColors.ink0,
                     )
-                    if (subject.isNew) {
-                        Box(
-                            modifier =
-                                Modifier
-                                    .padding(top = 4.dp)
-                                    .background(AppColors.ink0, RoundedCornerShape(6.dp))
-                                    .padding(horizontal = 6.dp, vertical = 1.dp),
-                        ) {
-                            Text(text = "NEW", color = AppColors.paper0, fontFamily = fonts.mono, fontSize = 12.sp)
-                        }
-                    } else if (subject.extraLabel != null) {
-                        Text(
-                            text = subject.extraLabel,
-                            color = AppColors.ink2,
-                            fontFamily = fonts.mono,
-                            fontSize = fluidSp(AppTypeScale.sMinus1),
-                        )
-                    }
                 }
+                Text(
+                    text = "${pages.size} ${if (pages.size == 1) "note" else "notes"}",
+                    color = AppColors.ink2,
+                    fontFamily = fonts.mono,
+                    fontSize = fluidSp(AppTypeScale.sMinus1),
+                )
             }
             Text(
                 text = subject.name,

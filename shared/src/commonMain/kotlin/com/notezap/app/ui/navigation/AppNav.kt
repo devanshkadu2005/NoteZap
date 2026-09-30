@@ -12,7 +12,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.notezap.app.auth.AuthRepository
-import com.notezap.app.data.FakeData
 import com.notezap.app.theme.AppColors
 import com.notezap.app.ui.auth.ForgotPasswordScreen
 import com.notezap.app.ui.auth.LoginScreen
@@ -87,7 +86,6 @@ fun AppNavHost(
             HomeScreen(
                 onSettings = { navController.navigate(Routes.SETTINGS) },
                 onSearch = {},
-                onAddNote = {},
                 onSubjectClick = { subjectId -> navController.navigate(Routes.subjectPages(subjectId)) },
             )
         }
@@ -104,10 +102,8 @@ fun AppNavHost(
         }
         composable(Routes.SUBJECT_PAGES) { backStackEntry ->
             val subjectId = backStackEntry.arguments?.getString("subjectId").orEmpty()
-            val subject = FakeData.subjects.firstOrNull { it.id == subjectId }
             SubjectPagesScreen(
-                subjectName = subject?.name ?: "Subject",
-                pages = FakeData.pagesFor(subjectId),
+                subjectId = subjectId,
                 onBack = { navController.popBackStack() },
                 onPageClick = {},
             )

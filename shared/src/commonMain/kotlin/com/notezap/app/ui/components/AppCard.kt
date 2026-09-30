@@ -1,6 +1,7 @@
 package com.notezap.app.ui.components
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -12,10 +13,12 @@ import com.notezap.app.theme.AppColors
 import com.notezap.app.theme.AppSpacing
 import com.notezap.app.theme.fluidDp
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AppCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
     background: Color = AppColors.paper0,
     content: @Composable () -> Unit,
 ) {
@@ -26,11 +29,12 @@ fun AppCard(
         background = background,
     ) {
         val clickModifier =
-            if (onClick != null) {
-                Modifier.clickable(
+            if (onClick != null || onLongClick != null) {
+                Modifier.combinedClickable(
                     interactionSource = interactionSource,
                     indication = null,
-                    onClick = onClick,
+                    onClick = onClick ?: {},
+                    onLongClick = onLongClick,
                 )
             } else {
                 Modifier
