@@ -16,11 +16,11 @@ dependencies {
 }
 
 android {
-    namespace = "com.studynotes.app"
+    namespace = "com.notezap.app"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.studynotes.app"
+        applicationId = "com.notezap.app"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

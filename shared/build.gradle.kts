@@ -9,7 +9,7 @@ plugins {
 
 kotlin {
     android {
-        namespace = "com.studynotes.app.shared"
+        namespace = "com.notezap.app.shared"
         compileSdk = 37
         minSdk = 26
 
@@ -46,5 +46,5 @@ kotlin {
 }
 
 compose.resources {
-    packageOfResClass = "com.studynotes.app.resources"
+    packageOfResClass = "com.notezap.app.resources"
 }

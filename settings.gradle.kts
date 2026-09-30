@@ -1,4 +1,4 @@
-rootProject.name = "study-notes-app"
+rootProject.name = "notezap"
 
 pluginManagement {
     repositories {
