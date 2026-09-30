@@ -1,11 +1,19 @@
 package com.studynotes.app.ui.navigation
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.studynotes.app.auth.AuthRepository
 import com.studynotes.app.data.FakeData
+import com.studynotes.app.theme.AppColors
 import com.studynotes.app.ui.auth.ForgotPasswordScreen
 import com.studynotes.app.ui.auth.LoginScreen
 import com.studynotes.app.ui.auth.SignUpScreen
@@ -13,6 +21,8 @@ import com.studynotes.app.ui.auth.VerifyEmailScreen
 import com.studynotes.app.ui.home.HomeScreen
 import com.studynotes.app.ui.home.SubjectPagesScreen
 import com.studynotes.app.ui.settings.SettingsScreen
+import kotlinx.coroutines.flow.map
+import org.koin.compose.koinInject
 
 private object Routes {
     const val LOGIN = "login"
@@ -27,8 +37,23 @@ private object Routes {
 }
 
 @Composable
-fun AppNavHost(navController: NavHostController = rememberNavController()) {
-    NavHost(navController = navController, startDestination = Routes.LOGIN) {
+fun AppNavHost(
+    navController: NavHostController = rememberNavController(),
+    authRepository: AuthRepository = koinInject(),
+) {
+    val isSignedIn by authRepository.currentUser.map { it != null }.collectAsState(initial = null)
+    val startDestination = isSignedIn
+
+    if (startDestination == null) {
+        // Waiting on Firebase's initial auth-state callback.
+        Box(modifier = Modifier.fillMaxSize().background(AppColors.paper1))
+        return
+    }
+
+    NavHost(
+        navController = navController,
+        startDestination = if (startDestination) Routes.HOME else Routes.LOGIN,
+    ) {
         composable(Routes.LOGIN) {
             LoginScreen(
                 onLogIn = {
@@ -53,10 +78,8 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
         }
         composable(Routes.VERIFY_EMAIL) {
             VerifyEmailScreen(
-                email = "you@college.edu",
-                onResend = {},
                 onBackToLogin = {
-                    navController.navigate(Routes.LOGIN) { popUpTo(Routes.LOGIN) { inclusive = true } }
+                    navController.navigate(Routes.LOGIN) { popUpTo(0) { inclusive = true } }
                 },
             )
         }

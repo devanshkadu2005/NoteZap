@@ -34,6 +34,7 @@ kotlin {
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
             implementation(libs.navigation.compose)
+            implementation(libs.firebase.auth)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

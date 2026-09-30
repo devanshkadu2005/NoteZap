@@ -17,11 +17,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import com.studynotes.app.auth.AuthRepository
+import com.studynotes.app.auth.authCatching
 import com.studynotes.app.theme.AppColors
 import com.studynotes.app.theme.AppSpacing
 import com.studynotes.app.theme.AppTypeScale
@@ -32,18 +35,36 @@ import com.studynotes.app.ui.components.AppButton
 import com.studynotes.app.ui.components.AppTextField
 import com.studynotes.app.ui.components.BackButton
 import com.studynotes.app.ui.icons.AppIcons
+import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 
 @Composable
 fun SignUpScreen(
     onBack: () -> Unit,
     onCreateAccount: () -> Unit,
     onLogIn: () -> Unit,
+    authRepository: AuthRepository = koinInject(),
 ) {
     val fonts = appFontFamilies()
+    val scope = rememberCoroutineScope()
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
+    var isLoading by remember { mutableStateOf(false) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    fun createAccount() {
+        if (isLoading) return
+        isLoading = true
+        errorMessage = null
+        scope.launch {
+            authCatching { authRepository.signUp(email, password, displayName = name) }
+                .onSuccess { onCreateAccount() }
+                .onFailure { errorMessage = it.message ?: "Could not create account" }
+            isLoading = false
+        }
+    }
 
     Box(modifier = Modifier.fillMaxSize().background(AppColors.paper1)) {
         Column(
@@ -97,9 +118,17 @@ fun SignUpScreen(
                         }
                     },
                 )
+                errorMessage?.let {
+                    Text(
+                        it,
+                        color = AppColors.penRed,
+                        fontFamily = fonts.body,
+                        fontSize = fluidSp(AppTypeScale.sMinus1),
+                    )
+                }
                 AppButton(
-                    text = "Create account",
-                    onClick = onCreateAccount,
+                    text = if (isLoading) "Creating account…" else "Create account",
+                    onClick = ::createAccount,
                     modifier = Modifier.fillMaxWidth().padding(top = 6.dp).height(56.dp),
                 )
             }

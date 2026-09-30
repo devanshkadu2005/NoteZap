@@ -23,9 +23,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +36,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.studynotes.app.auth.AuthRepository
+import com.studynotes.app.auth.authCatching
 import com.studynotes.app.theme.AppColors
 import com.studynotes.app.theme.AppEasing
 import com.studynotes.app.theme.AppMotion
@@ -48,14 +52,25 @@ import com.studynotes.app.ui.components.AppButtonVariant
 import com.studynotes.app.ui.components.AppCard
 import com.studynotes.app.ui.components.BackButton
 import com.studynotes.app.ui.icons.AppIcons
+import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
     onLogOut: () -> Unit,
     onDeleteAccount: () -> Unit,
+    authRepository: AuthRepository = koinInject(),
 ) {
     val fonts = appFontFamilies()
+    val scope = rememberCoroutineScope()
+
+    fun logOut() {
+        scope.launch {
+            authCatching { authRepository.signOut() }
+            onLogOut()
+        }
+    }
 
     var aiDrafts by remember { mutableStateOf(true) }
     var reminders by remember { mutableStateOf(true) }
@@ -170,14 +185,15 @@ fun SettingsScreen(
                 )
             }
 
-            ProfileCard()
+            val user by authRepository.currentUser.collectAsState(initial = null)
+            ProfileCard(displayName = user?.displayName, email = user?.email)
 
             groups.forEach { group -> SettingsGroupSection(group) }
 
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 AppButton(
                     text = "Log out",
-                    onClick = onLogOut,
+                    onClick = ::logOut,
                     variant = AppButtonVariant.Secondary,
                     modifier = Modifier.fillMaxWidth().height(56.dp),
                 )
@@ -207,25 +223,34 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun ProfileCard() {
+private fun ProfileCard(
+    displayName: String?,
+    email: String?,
+) {
     val fonts = appFontFamilies()
+    val name = displayName?.takeIf { it.isNotBlank() } ?: "Your profile"
     AppCard(onClick = {}, modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Box(
                 modifier = Modifier.size(56.dp).background(AppColors.lavender, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("D", color = AppColors.ink0, fontFamily = fonts.handwriting, fontSize = fluidSp(AppTypeScale.s2))
+                Text(
+                    name.first().uppercase(),
+                    color = AppColors.ink0,
+                    fontFamily = fonts.handwriting,
+                    fontSize = fluidSp(AppTypeScale.s2),
+                )
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    "Devansh Kadu",
+                    name,
                     color = AppColors.ink0,
                     fontFamily = fonts.display,
                     fontSize = fluidSp(AppTypeScale.s1),
                 )
                 Text(
-                    "[your email]",
+                    email ?: "[your email]",
                     color = AppColors.ink2,
                     fontFamily = fonts.mono,
                     fontSize = fluidSp(AppTypeScale.sMinus1),

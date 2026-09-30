@@ -1,17 +1,23 @@
 package com.studynotes.app.di
 
+import com.studynotes.app.auth.AuthRepository
+import com.studynotes.app.auth.FirebaseAuthRepository
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
 val appModule: Module =
     module {
-        // Milestone bindings (data layer, providers, etc.) are added as each
-        // milestone that needs them lands — see docs/BRIEF.md section 13.
+        single<AuthRepository> { FirebaseAuthRepository() }
     }
 
-fun initKoin() {
+/**
+ * [platformModules] carries platform-only bindings (e.g. Android's
+ * Credential Manager-backed [com.studynotes.app.auth.GoogleSignInProvider])
+ * that can't live in commonMain — supplied by each platform's entry point.
+ */
+fun initKoin(platformModules: List<Module> = emptyList()) {
     startKoin {
-        modules(appModule)
+        modules(listOf(appModule) + platformModules)
     }
 }
