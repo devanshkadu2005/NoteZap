@@ -1,0 +1,31 @@
+## Gradle
+.gradle/
+build/
+*/build/
+!src/**/build
+local.properties
+
+## Kotlin/IDE
+.idea/
+*.iml
+.kotlin/
+out/
+
+## Android
+*.apk
+*.ap_
+*.dex
+.cxx/
+captures/
+
+## Secrets — never commit real values, only *.example templates
+google-services.json
+GoogleService-Info.plist
+*.keystore
+*.jks
+**/secrets.properties
+**/*.env
+
+## OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=Caveat:wght@500;700&family=Young+Serif&display=swap">
+<style>
+:root{
+--f-hand:'Caveat','Segoe Print',cursive;
+--c-sage:#A9C4A2;--c-blue:#A7BFD6;--c-butter:#E6D48E;--c-lav:#BDB3D9;--c-teal:#9FC9C1;--c-amber:#DDB877;
+--pen-blue:#2E4C86;--pen-red:#A8392F;--pen-green:#35704D;--hl:rgba(230,212,142,0.75);
+--p0:#E6E1D2;--p1:#D8D3C3;--p2:#C9C3AF;--p3:#B2AC97;--p4:#8E8874;
+--i2:#57533F;--i1:#3A382F;--i0:#2B2A25;
+--f-display:'Young Serif',Georgia,serif;--f-body:'Newsreader',Georgia,serif;--f-mono:'DM Mono',ui-monospace,Menlo,monospace;
+--s-1:clamp(0.8333rem, 0.7857rem + 0.2381cqi, 0.9rem);
+--s0:clamp(1rem, 0.9107rem + 0.4464cqi, 1.125rem);
+--s1:clamp(1.2rem, 1.0527rem + 0.7366cqi, 1.4063rem);
+--s2:clamp(1.44rem, 1.213rem + 1.135cqi, 1.7578rem);
+--s3:clamp(1.728rem, 1.3928rem + 1.6759cqi, 2.1973rem);
+--s4:clamp(2.0736rem, 1.5929rem + 2.4035cqi, 2.7466rem);
+--s5:clamp(2.4883rem, 1.8134rem + 3.3747cqi, 3.4332rem);
+--s6:clamp(2.986rem, 2.0534rem + 4.6627cqi, 4.2915rem);
+--margin:clamp(1rem, -0.0714rem + 5.3571cqi, 2.5rem);
+--gutter:clamp(0.625rem, 0rem + 3.125cqi, 1.5rem);
+--sp1:4px;--sp2:8px;
+--sp3:clamp(0.75rem, 0.5714rem + 0.8929cqi, 1rem);
+--sp4:clamp(1rem, 0.6429rem + 1.7857cqi, 1.5rem);
+--sp5:clamp(1.5rem, 0.9643rem + 2.6786cqi, 2.25rem);
+--sp6:clamp(2rem, 1.1071rem + 4.4643cqi, 3.25rem);
+--sp7:clamp(3rem, 1.5714rem + 7.1429cqi, 5rem);
+--sh1:2px 2px 0 var(--i0);--sh2:4px 4px 0 var(--i0);--sh3:6px 6px 0 var(--i0);
+--r-s:10px;--r-m:14px;
+--ease:cubic-bezier(.22,.9,.3,1);--d1:140ms;--d2:260ms;--d3:480ms;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p1)}
+a{color:inherit;text-decoration:none}
+.press{transition:transform var(--d2) var(--ease),box-shadow var(--d2) var(--ease),background-color var(--d2) var(--ease);cursor:pointer}
+.press:hover{transform:translate(-2px,-2px);box-shadow:var(--sh3) !important}
+.press:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--i0) !important;transition-duration:var(--d1)}
+.tool{transition:background-color var(--d2) var(--ease),color var(--d2) var(--ease),transform var(--d1) var(--ease);cursor:pointer}
+.tool:active{transform:scale(0.94)}
+.ink[contenteditable]{outline:none;border-radius:6px;transition:background-color var(--d2) var(--ease)}
+.ink[contenteditable]:hover{background:rgba(58,56,47,0.07)}
+.ink[contenteditable]:focus{background:rgba(58,56,47,0.1);outline:2px dashed var(--i0);outline-offset:3px}
+:focus-visible{outline:3px dashed var(--i0);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise var(--d3) var(--ease) backwards;animation-delay:calc(var(--i,0) * 70ms)}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}.press,.tool,.ink[contenteditable]{transition:none}}
+</style>
+</helmet>
+<div style="position:relative;width:393px;height:852px;overflow:hidden;container-type:inline-size;background:var(--p1);color:var(--i0);font-family:var(--f-body)">
+
+<div aria-hidden="true" style="position:absolute;right:-90px;top:-60px;width:240px;height:240px;border-radius:50%;background:var(--c-blue);opacity:0.5"></div>
+
+<div aria-hidden="true" class="rise" style="--i:0;position:absolute;left:36px;top:70px;width:150px;height:118px;padding:12px 14px;background:var(--c-butter);box-shadow:3px 4px 0 rgba(43,42,37,0.28);transform:rotate(-5deg);font-family:var(--f-hand);font-size:24px;font-weight:500;line-height:1.1;color:var(--i0)">
+<span style="color:var(--pen-blue);font-weight:700">Newton II</span><br>F = m × a<br><span style="color:var(--pen-red)">units!</span>
+</div>
+<div aria-hidden="true" class="rise" style="--i:1;position:absolute;left:190px;top:104px;width:156px;height:112px;padding:12px 14px;background:var(--c-sage);box-shadow:3px 4px 0 rgba(43,42,37,0.28);transform:rotate(4deg);font-family:var(--f-hand);font-size:24px;font-weight:500;line-height:1.1;color:var(--i0)">
+<span style="color:var(--pen-green);font-weight:700">to revise</span><br>ch. 4 joins<br>ch. 5 indexing
+</div>
+
+<div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%;padding:0 var(--margin) 28px">
+
+<div style="height:232px"></div>
+
+<span class="rise" style="--i:2;font-family:var(--f-hand);font-size:var(--s3);font-weight:700;color:var(--pen-blue)">[App name]</span>
+<h1 class="rise" style="--i:2;margin:4px 0 0;font-family:var(--f-display);font-weight:400;font-size:var(--s4);line-height:1.08;letter-spacing:-0.01em">Notes that write themselves.</h1>
+<p class="rise" style="--i:3;margin:8px 0 0;font-size:var(--s0);line-height:1.45;color:var(--i1)">Log in to open your notebooks.</p>
+
+<form class="rise" style="--i:4;display:flex;flex-direction:column;gap:14px;margin:var(--sp4) 0 0">
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="em" style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2)">Email</label>
+<input id="em" type="email" placeholder="you@college.edu" style="height:52px;padding:0 14px;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh2);font-family:var(--f-body);font-size:var(--s0);color:var(--i0)">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<label for="pw" style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2)">Password</label>
+<a href="#" style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--pen-blue);text-decoration:underline">Forgot?</a>
+</div>
+<div style="position:relative;display:flex">
+<input id="pw" type="{{pwType}}" value="studynotes" style="flex:1;min-width:0;height:52px;padding:0 56px 0 14px;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh2);font-family:var(--f-body);font-size:var(--s0);color:var(--i0)">
+<button type="button" onClick="{{togglePw}}" aria-label="{{pwLabel}}" style="position:absolute;right:4px;top:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:none;border-radius:10px;background:transparent;cursor:pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2A25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+</div>
+</div>
+<a class="press" href="Artboard-37yv.dc.html" style="height:56px;margin-top:6px;display:flex;align-items:center;justify-content:center;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--i0);box-shadow:var(--sh2);font-family:var(--f-display);font-size:var(--s1);color:var(--p0)">Log in</a>
+</form>
+
+<div class="rise" style="--i:5;display:flex;align-items:center;gap:12px;margin:18px 0 14px;font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2)">
+<span aria-hidden="true" style="flex:1;height:2px;background:var(--p3)"></span><span>or</span><span aria-hidden="true" style="flex:1;height:2px;background:var(--p3)"></span>
+</div>
+
+<div class="rise" style="--i:6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter)">
+<button type="button" class="press" style="height:52px;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh2);font-family:var(--f-body);font-size:var(--s0);color:var(--i0)">Google</button>
+<button type="button" class="press" style="height:52px;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh2);font-family:var(--f-body);font-size:var(--s0);color:var(--i0)">Apple</button>
+</div>
+
+<p style="margin:auto 0 0;text-align:center;font-size:var(--s0);color:var(--i1)">New here? <a href="#" style="color:var(--pen-blue);text-decoration:underline">Create an account</a></p>
+<p style="margin:8px 0 0;text-align:center;font-family:var(--f-mono);font-size:12px;line-height:1.5;color:var(--i2)">By continuing you agree to the <a href="#" style="text-decoration:underline">Terms</a> and <a href="#" style="text-decoration:underline">Privacy Policy</a>.</p>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":393,"height":852}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { show: false };
+}
+renderVals() {
+const show = this.state.show;
+return {
+pwType: show ? 'text' : 'password',
+pwLabel: show ? 'Hide password' : 'Show password',
+togglePw: () => this.setState({ show: !this.state.show })
+};
+}
+}
+</script>
+</body>
+</html>

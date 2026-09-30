@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System: Paper and ink</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=Caveat:wght@500;700&family=Young+Serif&display=swap">
+<style>
+:root{
+--f-hand:'Caveat','Segoe Print',cursive;
+--c-sage:#A9C4A2;--c-blue:#A7BFD6;--c-butter:#E6D48E;--c-lav:#BDB3D9;--c-teal:#9FC9C1;--c-amber:#DDB877;
+--pen-blue:#2E4C86;--pen-red:#A8392F;--pen-green:#35704D;--hl:rgba(230,212,142,0.75);
+--p0:#E6E1D2;--p1:#D8D3C3;--p2:#C9C3AF;--p3:#B2AC97;--p4:#8E8874;
+--i2:#57533F;--i1:#3A382F;--i0:#2B2A25;
+--f-display:'Young Serif',Georgia,serif;--f-body:'Newsreader',Georgia,serif;--f-mono:'DM Mono',ui-monospace,Menlo,monospace;
+--s-1:clamp(0.8333rem, 0.7857rem + 0.2381cqi, 0.9rem);
+--s0:clamp(1rem, 0.9107rem + 0.4464cqi, 1.125rem);
+--s1:clamp(1.2rem, 1.0527rem + 0.7366cqi, 1.4063rem);
+--s6:clamp(2.986rem, 2.0534rem + 4.6627cqi, 4.2915rem);
+--sh1:2px 2px 0 var(--i0);--sh2:4px 4px 0 var(--i0);--sh3:6px 6px 0 var(--i0);
+--r-s:10px;--r-m:14px;
+--ease:cubic-bezier(.22,.9,.3,1);--d1:140ms;--d2:260ms;--d3:480ms;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p1)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(176px)}}
+.track{animation:slide 1.6s var(--ease) infinite alternate}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:1180px;overflow:hidden;container-type:inline-size;padding:56px;display:flex;flex-direction:column;gap:48px;background:var(--p1);color:var(--i0);font-family:var(--f-body)">
+
+<header style="display:flex;flex-direction:column;gap:16px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">03 / Paper, ink, motion</span>
+<h1 style="margin:0;font-family:var(--f-display);font-weight:400;font-size:var(--s6);line-height:1.05;letter-spacing:-0.01em">Soft paper. Coloured pens.</h1>
+</header>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:var(--f-mono);font-weight:500;font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">Color</h2>
+<div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px">
+<sc-for list="{{colors}}" as="c" hint-placeholder-count="8">
+<div style="display:flex;flex-direction:column;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh2);overflow:hidden">
+<div style="height:96px;border-bottom:2px solid var(--i0);background:{{c.hex}}"></div>
+<div style="display:flex;flex-direction:column;gap:2px;padding:12px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);font-weight:500">{{c.name}}</span>
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2)">{{c.hex}}</span>
+<span style="margin-top:6px;font-size:var(--s-1);line-height:1.35;color:var(--i1)">{{c.role}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;gap:16px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2)">Subject colors</span>
+<div style="display:flex;gap:8px">
+<sc-for list="{{tones}}" as="t" hint-placeholder-count="6">
+<div style="width:44px;height:44px;border:2px solid var(--i0);border-radius:var(--r-s);background:{{t.hex}}"></div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:16px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2)">Pens and highlighter</span>
+<div style="display:flex;gap:20px;align-items:center;font-family:var(--f-hand);font-size:30px;font-weight:500">
+<span style="color:#2E4C86">blue pen: headings</span>
+<span style="color:#A8392F">red pen: warnings</span>
+<span style="color:#35704D">green pen: tips</span>
+<span style="padding:0 6px;background:linear-gradient(transparent 40%,rgba(230,212,142,0.75) 40%,rgba(230,212,142,0.75) 90%,transparent 90%);color:#2B2A25">highlighter</span>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:var(--f-mono);font-weight:500;font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">Border, radius, shadow · 2px ink border, hard offset shadow</h2>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="width:200px;height:96px;display:flex;align-items:center;justify-content:center;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh2);font-family:var(--f-display);font-size:var(--s0)">Rest</div>
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2);line-height:1.5">shadow 4px 4px<br>radius 14</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="width:200px;height:96px;display:flex;align-items:center;justify-content:center;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh3);transform:translate(-2px,-2px);font-family:var(--f-display);font-size:var(--s0)">Hover</div>
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2);line-height:1.5">shadow 6px 6px<br>moves −2px −2px</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="width:200px;height:96px;display:flex;align-items:center;justify-content:center;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);transform:translate(3px,3px);font-family:var(--f-display);font-size:var(--s0)">Press</div>
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2);line-height:1.5">no shadow<br>moves +3px +3px</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="width:200px;height:96px;display:flex;align-items:center;justify-content:center;border:2px solid var(--i0);border-radius:var(--r-s);background:var(--i0);box-shadow:var(--sh1);color:var(--p0);font-family:var(--f-display);font-size:var(--s0)">Primary</div>
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2);line-height:1.5">ink fill, shadow 2px<br>radius 10</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="width:200px;height:96px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--i0);border-radius:var(--r-s);background:var(--p1);font-family:var(--f-mono);font-size:var(--s-1)">Focus ring</div>
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2);line-height:1.5">3px dashed ink<br>3px offset</span>
+</div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:var(--f-mono);font-weight:500;font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">Motion · cubic-bezier(.22, .9, .3, 1) for everything</h2>
+<div style="display:flex;gap:40px;align-items:flex-start">
+<div style="width:280px;display:flex;flex-direction:column;gap:6px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);font-weight:500">140ms · press down</span>
+<span style="font-size:var(--s0);line-height:1.4;color:var(--i1)">Buttons and cards sink on tap.</span>
+</div>
+<div style="width:280px;display:flex;flex-direction:column;gap:6px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);font-weight:500">260ms · state change</span>
+<span style="font-size:var(--s0);line-height:1.4;color:var(--i1)">Hover lift, checkbox fill, strike-through, color shifts.</span>
+</div>
+<div style="width:280px;display:flex;flex-direction:column;gap:6px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);font-weight:500">480ms · entrance</span>
+<span style="font-size:var(--s0);line-height:1.4;color:var(--i1)">Cards rise 14px and fade in, 70ms apart. Motion turns off under reduced-motion.</span>
+</div>
+<div style="width:300px;padding:16px;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh2)">
+<div style="width:56px;padding:0">
+<div class="track" style="width:56px;height:28px;border:2px solid var(--i0);border-radius:var(--r-s);background:var(--i0)"></div>
+</div>
+<span style="display:block;margin-top:12px;font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2)">The curve: fast start, long settle.</span>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+colors: [
+{ name: 'paper-0', hex: '#E6E1D2', role: 'Cards, inputs, note sheet.' },
+{ name: 'paper-1', hex: '#D8D3C3', role: 'Screen ground.' },
+{ name: 'paper-2', hex: '#C9C3AF', role: 'Tint, cut-out shapes, code chips.' },
+{ name: 'paper-3', hex: '#B2AC97', role: 'Hairlines. Not for text.' },
+{ name: 'paper-4', hex: '#8E8874', role: 'Decoration only.' },
+{ name: 'ink-2', hex: '#57533F', role: 'Muted text. 5.2:1 on paper-1.' },
+{ name: 'ink-1', hex: '#3A382F', role: 'Body text. 7.9:1 on paper-1.' },
+{ name: 'ink-0', hex: '#2B2A25', role: 'Borders, shadows, titles. 9.6:1.' }
+],
+tones: [
+{ hex: '#E6D48E' }, { hex: '#A9C4A2' }, { hex: '#9FC9C1' }, { hex: '#A7BFD6' }, { hex: '#BDB3D9' }, { hex: '#DDB877' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

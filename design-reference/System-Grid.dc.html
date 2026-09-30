@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System: Hybrid grid</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=Caveat:wght@500;700&family=Young+Serif&display=swap">
+<style>
+:root{
+--f-hand:'Caveat','Segoe Print',cursive;
+--c-sage:#A9C4A2;--c-blue:#A7BFD6;--c-butter:#E6D48E;--c-lav:#BDB3D9;--c-teal:#9FC9C1;--c-amber:#DDB877;
+--pen-blue:#2E4C86;--pen-red:#A8392F;--pen-green:#35704D;--hl:rgba(230,212,142,0.75);
+--p0:#E6E1D2;--p1:#D8D3C3;--p2:#C9C3AF;--p3:#B2AC97;--p4:#8E8874;
+--i2:#57533F;--i1:#3A382F;--i0:#2B2A25;
+--f-display:'Young Serif',Georgia,serif;--f-body:'Newsreader',Georgia,serif;--f-mono:'DM Mono',ui-monospace,Menlo,monospace;
+--s-1:clamp(0.8333rem, 0.7857rem + 0.2381cqi, 0.9rem);
+--s0:clamp(1rem, 0.9107rem + 0.4464cqi, 1.125rem);
+--s1:clamp(1.2rem, 1.0527rem + 0.7366cqi, 1.4063rem);
+--s6:clamp(2.986rem, 2.0534rem + 4.6627cqi, 4.2915rem);
+--margin:clamp(1rem, -0.0714rem + 5.3571cqi, 2.5rem);
+--gutter:clamp(0.625rem, 0rem + 3.125cqi, 1.5rem);
+--sp1:4px;--sp2:8px;
+--sp3:clamp(0.75rem, 0.5714rem + 0.8929cqi, 1rem);
+--sp4:clamp(1rem, 0.6429rem + 1.7857cqi, 1.5rem);
+--sp5:clamp(1.5rem, 0.9643rem + 2.6786cqi, 2.25rem);
+--sp6:clamp(2rem, 1.1071rem + 4.4643cqi, 3.25rem);
+--sp7:clamp(3rem, 1.5714rem + 7.1429cqi, 5rem);
+--sh2:4px 4px 0 var(--i0);
+--r-s:10px;--r-m:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p1)}
+</style>
+</helmet>
+<div style="position:relative;width:1440px;height:1960px;overflow:hidden;container-type:inline-size;padding:56px;display:flex;flex-direction:column;gap:48px;background:var(--p1);color:var(--i0);font-family:var(--f-body)">
+
+<header style="display:flex;flex-direction:column;gap:16px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">02 / Hybrid grid</span>
+<h1 style="margin:0;font-family:var(--f-display);font-weight:400;font-size:var(--s6);line-height:1.05;letter-spacing:-0.01em">Fluid columns, fixed rhythm</h1>
+<p style="margin:0;max-width:760px;font-size:var(--s1);line-height:1.4;color:var(--i1)">Column count steps with container width. Column width, margin and gutter flex between fixed limits. Vertical space snaps to a 4px baseline. Card collections fill whatever room is left.</p>
+</header>
+
+<section style="display:flex;gap:24px;align-items:flex-start">
+
+<div style="width:393px;flex:none;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">4 columns · 320 to 599</span>
+<div style="width:393px;container-type:inline-size">
+<div style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter);padding:0 var(--margin);height:260px;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh2)">
+<sc-for list="{{cols4}}" as="c" hint-placeholder-count="4">
+<div style="display:flex;justify-content:center;padding-top:8px;background:var(--p2);font-family:var(--f-mono);font-size:var(--s-1);color:var(--i1)">{{c.n}}</div>
+</sc-for>
+</div>
+</div>
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2)">margin ≈20 · gutter ≈12 · column ≈79</span>
+</div>
+
+<div style="width:600px;flex:none;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">8 columns · 600 to 1023</span>
+<div style="width:600px;container-type:inline-size">
+<div style="position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--gutter);padding:0 var(--margin);height:260px;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh2)">
+<sc-for list="{{cols8}}" as="c" hint-placeholder-count="8">
+<div style="display:flex;justify-content:center;padding-top:8px;background:var(--p2);font-family:var(--f-mono);font-size:var(--s-1);color:var(--i1)">{{c.n}}</div>
+</sc-for>
+</div>
+</div>
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2)">margin ≈31 · gutter ≈19 · column ≈51</span>
+</div>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding-top:2px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">Rules</span>
+<p style="margin:0;font-size:var(--s0);line-height:1.45"><b>Columns.</b> 4, 8 or 12 by container width.</p>
+<p style="margin:0;font-size:var(--s0);line-height:1.45"><b>Margin and gutter.</b> Fluid, 16 to 40 and 10 to 24.</p>
+<p style="margin:0;font-size:var(--s0);line-height:1.45"><b>Spacing.</b> 4 and 8 stay fixed. Larger steps are fluid.</p>
+<p style="margin:0;font-size:var(--s0);line-height:1.45"><b>Baseline.</b> 4px. Note lines are 32px.</p>
+<p style="margin:0;font-size:var(--s0);line-height:1.45"><b>Collections.</b> auto-fill, 148px minimum per card.</p>
+</div>
+
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">12 columns · 1024 and up</span>
+<div style="width:1328px;container-type:inline-size">
+<div style="position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);padding:0 var(--margin);height:180px;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh2)">
+<sc-for list="{{cols12}}" as="c" hint-placeholder-count="12">
+<div style="display:flex;justify-content:center;padding-top:8px;background:var(--p2);font-family:var(--f-mono);font-size:var(--s-1);color:var(--i1)">{{c.n}}</div>
+</sc-for>
+</div>
+</div>
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2)">margin 40 · gutter 24 · column 82</span>
+</section>
+
+<section style="display:flex;gap:24px;align-items:flex-start">
+
+<div style="width:460px;flex:none;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">Spacing · shown at 393</span>
+<div style="padding:24px;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p0);box-shadow:var(--sh2)">
+<div style="width:393px;max-width:100%;container-type:inline-size">
+<sc-for list="{{spaces}}" as="s" hint-placeholder-count="7">
+<div style="display:flex;align-items:center;gap:12px;height:40px">
+<span style="width:44px;font-family:var(--f-mono);font-size:var(--s-1);font-weight:500">{{s.name}}</span>
+<span aria-hidden="true" style="width:{{s.bar}};height:16px;background:var(--i0)"></span>
+<span style="font-family:var(--f-mono);font-size:var(--s-1);color:var(--i2)">{{s.label}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">CSS</span>
+<pre style="margin:0;padding:24px;overflow:hidden;border:2px solid var(--i0);border-radius:var(--r-m);background:var(--i0);color:var(--p0);font-family:var(--f-mono);font-size:var(--s-1);line-height:1.6;box-shadow:var(--sh2)">.page {
+  container-type: inline-size;
+  display: grid;
+  column-gap: var(--gutter);
+  padding-inline: var(--margin);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@container (min-width: 600px) {
+  .page { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+@container (min-width: 1024px) {
+  .page { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+.collection {
+  display: grid;
+  gap: 12px var(--gutter);
+  grid-template-columns:
+    repeat(auto-fill, minmax(min(100%, 148px), 1fr));
+}</pre>
+</div>
+
+</section>
+
+<section style="display:flex;gap:24px;align-items:flex-start">
+
+<div style="width:393px;flex:none;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">Collection at 393 · 2 columns</span>
+<div style="width:393px;container-type:inline-size">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,148px),1fr));gap:12px var(--gutter);padding:var(--sp4) var(--margin);border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p1)">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="8">
+<div style="height:64px;display:flex;align-items:flex-end;padding:8px 10px;border:2px solid var(--i0);border-radius:var(--r-s);background:var(--p0);box-shadow:2px 2px 0 var(--i0);font-family:var(--f-display);font-size:var(--s0)">{{t.name}}</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="width:640px;flex:none;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:var(--f-mono);font-size:var(--s-1);letter-spacing:0.08em;text-transform:uppercase;color:var(--i2)">Collection at 640 · 3 columns</span>
+<div style="width:640px;container-type:inline-size">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,148px),1fr));gap:12px var(--gutter);padding:var(--sp4) var(--margin);border:2px solid var(--i0);border-radius:var(--r-m);background:var(--p1)">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="8">
+<div style="height:64px;display:flex;align-items:flex-end;padding:8px 10px;border:2px solid var(--i0);border-radius:var(--r-s);background:var(--p0);box-shadow:2px 2px 0 var(--i0);font-family:var(--f-display);font-size:var(--s0)">{{t.name}}</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1960}}'>
+class Component extends DCLogic {
+renderVals() {
+const cols = (n) => Array.from({ length: n }, (_, i) => ({ n: i + 1 }));
+return {
+cols4: cols(4),
+cols8: cols(8),
+cols12: cols(12),
+spaces: [
+{ name: 'sp1', bar: 'var(--sp1)', label: '4 fixed' },
+{ name: 'sp2', bar: 'var(--sp2)', label: '8 fixed' },
+{ name: 'sp3', bar: 'var(--sp3)', label: '12 → 16' },
+{ name: 'sp4', bar: 'var(--sp4)', label: '16 → 24' },
+{ name: 'sp5', bar: 'var(--sp5)', label: '24 → 36' },
+{ name: 'sp6', bar: 'var(--sp6)', label: '32 → 52' },
+{ name: 'sp7', bar: 'var(--sp7)', label: '48 → 80' }
+],
+tiles: ['ML', 'DBMS', 'OS', 'DAA', 'NLP', 'IoT', 'PE', 'Misc'].map((name) => ({ name }))
+};
+}
+}
+</script>
+</body>
+</html>
