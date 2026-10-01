@@ -9,15 +9,27 @@ data class LayoutRect(val x: Float, val y: Float, val w: Float, val h: Float) {
 }
 
 /**
+ * Estimated height for wrapping text, shared by [LayoutEngine.sizeFor] and the renderer's
+ * own height guess (`PageCanvas.renderHeight`) so a long wrapped bullet/caption reserves
+ * the same vertical space in both places — otherwise the canvas under-estimates how tall
+ * the page background and ruled lines need to be. Character-count estimate, not real font
+ * metrics; acceptable until M6 needs pixel-exact reflow.
+ */
+fun estimatedTextHeight(text: String?): Float {
+    val charsPerLine = (PageGeometry.CONTENT_WIDTH / 11f).toInt().coerceAtLeast(10)
+    val textLength = (text?.length ?: 0).coerceAtLeast(1)
+    val lineCount = ceil(textLength / charsPerLine.toFloat()).toInt().coerceAtLeast(1)
+    return lineCount * 36f
+}
+
+/**
  * Turns an element list (no valid x/y/w yet — the AI never emits coordinates, §8.2)
  * into positioned elements: top-to-bottom flow, baselines snapped to the 32-unit
  * ruled-line grid, small deterministic rotation so the page reads as handwritten
  * without jumping between re-layouts (§8.3). Pure and platform-independent on
  * purpose — no Compose/text-measurement dependency — so it's unit-testable without
  * a rendering environment; see [[project-paparazzi-kmp-broken]] for why that matters
- * here. Text height is a character-count estimate, not real font metrics — the
- * renderer's actual wrapping may differ slightly; acceptable until M6 needs
- * pixel-exact reflow.
+ * here.
  */
 object LayoutEngine {
     fun layout(elements: List<Element>): List<Element> {
@@ -58,12 +70,7 @@ object LayoutEngine {
             "sticky" -> 220f to 140f
             "diagram" -> PageGeometry.CONTENT_WIDTH to 280f
             "image" -> PageGeometry.CONTENT_WIDTH to 240f
-            else -> {
-                val charsPerLine = (PageGeometry.CONTENT_WIDTH / 11f).toInt().coerceAtLeast(10)
-                val textLength = (element.text?.length ?: 0).coerceAtLeast(1)
-                val lineCount = ceil(textLength / charsPerLine.toFloat()).toInt().coerceAtLeast(1)
-                PageGeometry.CONTENT_WIDTH to (lineCount * 36f)
-            }
+            else -> PageGeometry.CONTENT_WIDTH to estimatedTextHeight(element.text)
         }
 
     private fun rotationFor(element: Element): Float =

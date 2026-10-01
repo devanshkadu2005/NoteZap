@@ -37,6 +37,7 @@ import com.notezap.app.data.Element
 import com.notezap.app.data.Ruling
 import com.notezap.app.page.PageGeometry
 import com.notezap.app.page.diagramKind
+import com.notezap.app.page.estimatedTextHeight
 import com.notezap.app.page.parseCurveDiagram
 import com.notezap.app.page.squigglePath
 import com.notezap.app.theme.AppColors
@@ -64,9 +65,10 @@ private fun sp(
 ): TextUnit = TextUnit(units * unitScale, TextUnitType.Sp)
 
 /**
- * Rough per-type content height, in page units. Mirrors [com.notezap.app.page.LayoutEngine]'s
- * own size table but is kept separate on purpose: layout must stay pure/testable (see
- * [[project-paparazzi-kmp-broken]]), while rendering is free to round differently.
+ * Per-type content height, in page units. Mirrors [com.notezap.app.page.LayoutEngine]'s own
+ * size table (kept as a separate table on purpose: layout must stay pure/testable, see
+ * [[project-paparazzi-kmp-broken]]) but shares [estimatedTextHeight] for wrapping text so the
+ * two never disagree on how tall a long bullet/caption actually is.
  */
 private fun renderHeight(element: Element): Float =
     when (element.type) {
@@ -76,7 +78,7 @@ private fun renderHeight(element: Element): Float =
         "sticky" -> 140f
         "diagram" -> 280f
         "image" -> 240f
-        else -> 36f
+        else -> estimatedTextHeight(element.text)
     }
 
 @Composable
@@ -165,6 +167,8 @@ private fun DrawScope.drawElement(
                         Offset(topLeft.x + 4f * unitScale, topLeft.y + 44f * unitScale),
                         underlineWidth,
                         element.id,
+                        amplitude = 3f * unitScale,
+                        waveLength = 12f * unitScale,
                     ),
                     penColor(element.pen),
                     style = Stroke(width = 2.5f * unitScale, cap = StrokeCap.Round),
