@@ -19,6 +19,7 @@ import com.notezap.app.ui.auth.SignUpScreen
 import com.notezap.app.ui.auth.VerifyEmailScreen
 import com.notezap.app.ui.home.HomeScreen
 import com.notezap.app.ui.home.SubjectPagesScreen
+import com.notezap.app.ui.note.NotePageScreen
 import com.notezap.app.ui.settings.SettingsScreen
 import kotlinx.coroutines.flow.map
 import org.koin.compose.koinInject
@@ -31,8 +32,11 @@ private object Routes {
     const val HOME = "home"
     const val SETTINGS = "settings"
     const val SUBJECT_PAGES = "subjectPages/{subjectId}"
+    const val NOTE_PAGE = "notePage/{pageId}"
 
     fun subjectPages(subjectId: String) = "subjectPages/$subjectId"
+
+    fun notePage(pageId: String) = "notePage/$pageId"
 }
 
 @Composable
@@ -105,7 +109,14 @@ fun AppNavHost(
             SubjectPagesScreen(
                 subjectId = subjectId,
                 onBack = { navController.popBackStack() },
-                onPageClick = {},
+                onPageClick = { pageId -> navController.navigate(Routes.notePage(pageId)) },
+            )
+        }
+        composable(Routes.NOTE_PAGE) { backStackEntry ->
+            val pageId = backStackEntry.arguments?.getString("pageId").orEmpty()
+            NotePageScreen(
+                pageId = pageId,
+                onBack = { navController.popBackStack() },
             )
         }
     }

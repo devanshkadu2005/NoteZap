@@ -16,12 +16,22 @@ interface PageDao {
     @Query("SELECT * FROM pages WHERE id = :id")
     suspend fun getById(id: String): PageEntity?
 
+    @Query("SELECT * FROM pages WHERE id = :id")
+    fun observeById(id: String): Flow<PageEntity?>
+
     @Upsert
     suspend fun upsert(page: PageEntity)
 
     @Query("UPDATE pages SET deleted = 1, updatedAt = :updatedAt WHERE id = :id")
     suspend fun softDelete(
         id: String,
+        updatedAt: Long,
+    )
+
+    @Query("UPDATE pages SET ruling = :ruling, updatedAt = :updatedAt WHERE id = :id")
+    suspend fun updateRuling(
+        id: String,
+        ruling: Ruling,
         updatedAt: Long,
     )
 }

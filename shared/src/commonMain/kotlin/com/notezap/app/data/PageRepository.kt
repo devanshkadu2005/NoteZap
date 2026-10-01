@@ -9,6 +9,8 @@ interface PageRepository {
 
     fun observePagesForOwner(ownerId: String): Flow<List<PageEntity>>
 
+    fun observePage(id: String): Flow<PageEntity?>
+
     suspend fun createPage(
         ownerId: String,
         subjectId: String,
@@ -17,12 +19,19 @@ interface PageRepository {
     ): PageEntity
 
     suspend fun deletePage(id: String)
+
+    suspend fun setRuling(
+        id: String,
+        ruling: Ruling,
+    )
 }
 
 class RoomPageRepository(private val dao: PageDao) : PageRepository {
     override fun observePages(subjectId: String): Flow<List<PageEntity>> = dao.observeForSubject(subjectId)
 
     override fun observePagesForOwner(ownerId: String): Flow<List<PageEntity>> = dao.observeForOwner(ownerId)
+
+    override fun observePage(id: String): Flow<PageEntity?> = dao.observeById(id)
 
     @OptIn(ExperimentalUuidApi::class)
     override suspend fun createPage(
@@ -47,5 +56,12 @@ class RoomPageRepository(private val dao: PageDao) : PageRepository {
 
     override suspend fun deletePage(id: String) {
         dao.softDelete(id, currentTimeMillis())
+    }
+
+    override suspend fun setRuling(
+        id: String,
+        ruling: Ruling,
+    ) {
+        dao.updateRuling(id, ruling, currentTimeMillis())
     }
 }

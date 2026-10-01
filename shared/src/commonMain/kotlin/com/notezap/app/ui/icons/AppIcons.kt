@@ -53,6 +53,25 @@ private fun strokeIcon(
     return builder.build()
 }
 
+private fun fillIcon(
+    name: String,
+    paths: List<String>,
+    viewport: Float = 24f,
+): ImageVector {
+    val builder =
+        ImageVector.Builder(
+            name = name,
+            defaultWidth = viewport.dp,
+            defaultHeight = viewport.dp,
+            viewportWidth = viewport,
+            viewportHeight = viewport,
+        )
+    paths.forEach { d ->
+        builder.addPath(pathData = PathParser().parsePathString(d).toNodes(), fill = SolidColor(Color.Black))
+    }
+    return builder.build()
+}
+
 object AppIcons {
     val Eye =
         strokeIcon(
@@ -85,6 +104,16 @@ object AppIcons {
     val Plus = strokeIcon("plus", listOf("M12 5v14M5 12h14"), strokeWidth = 2.5f)
     val Back = strokeIcon("back", listOf("M19 12H5M11 6l-6 6 6 6"))
     val ChevronRight = strokeIcon("chevron_right", listOf("M9 6l6 6-6 6"))
+    val MoreHorizontal =
+        fillIcon("more_horizontal", listOf(circleD(5f, 12f, 1.8f), circleD(12f, 12f, 1.8f), circleD(19f, 12f, 1.8f)))
+    val Sparkle =
+        strokeIcon(
+            "sparkle",
+            listOf(
+                "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" +
+                    "M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z",
+            ),
+        )
 
     val SubjectUnsorted =
         strokeIcon(

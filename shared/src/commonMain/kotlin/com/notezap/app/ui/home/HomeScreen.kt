@@ -29,7 +29,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.notezap.app.auth.AuthRepository
 import com.notezap.app.data.PageRepository
@@ -45,6 +44,7 @@ import com.notezap.app.theme.fluidDp
 import com.notezap.app.theme.fluidSp
 import com.notezap.app.ui.components.AppCard
 import com.notezap.app.ui.components.AppTextField
+import com.notezap.app.ui.components.IconTile
 import com.notezap.app.ui.components.PaperSurface
 import com.notezap.app.ui.icons.AppIcons
 import kotlinx.coroutines.launch
@@ -213,25 +213,6 @@ fun HomeScreen(
                 Text("Cancel", modifier = Modifier.clickable { subjectPendingDelete = null })
             },
         )
-    }
-}
-
-@Composable
-private fun IconTile(
-    icon: ImageVector,
-    contentDescription: String,
-    onClick: () -> Unit,
-) {
-    PaperSurface(
-        modifier = Modifier.size(44.dp),
-        shape = RoundedCornerShape(AppShape.radiusIconButton),
-    ) {
-        Box(
-            modifier = Modifier.fillMaxSize().clickable(onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(imageVector = icon, contentDescription = contentDescription, tint = AppColors.ink0)
-        }
     }
 }
 
