@@ -63,4 +63,4 @@ This is a solo project.
 
 ## Credits
 
-Fonts: Caveat, DM Mono, Newsreader, Playpen Sans and Young Serif, all under the SIL Open Font License.
+Fonts: Caveat, DM Mono, Newsreader, Playpen Sans and Young Serif, all under the SIL Open Font License. Code under the [MIT license](LICENSE).
