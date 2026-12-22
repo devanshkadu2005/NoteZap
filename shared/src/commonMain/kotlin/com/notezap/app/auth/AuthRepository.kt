@@ -28,6 +28,9 @@ interface AuthRepository {
     suspend fun sendPasswordReset(email: String)
 
     suspend fun sendEmailVerification()
+
+    /** Fails if the last log in was too long ago; the user then has to log in again first. */
+    suspend fun deleteUser()
 }
 
 /** Android's Credential Manager (or iOS's native flow, once that resumes) gets the ID token; this signs it in to Firebase. */

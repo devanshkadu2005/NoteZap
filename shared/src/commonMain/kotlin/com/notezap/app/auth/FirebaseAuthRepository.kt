@@ -46,6 +46,10 @@ class FirebaseAuthRepository : AuthRepository {
     override suspend fun sendEmailVerification() {
         auth.currentUser?.sendEmailVerification()
     }
+
+    override suspend fun deleteUser() {
+        checkNotNull(auth.currentUser) { "You are not logged in" }.delete()
+    }
 }
 
 private fun FirebaseUser.toAuthUser() =

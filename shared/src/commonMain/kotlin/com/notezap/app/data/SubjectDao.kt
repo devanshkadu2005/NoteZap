@@ -13,6 +13,9 @@ interface SubjectDao {
     @Query("SELECT * FROM subjects WHERE id = :id")
     suspend fun getById(id: String): SubjectEntity?
 
+    @Query("DELETE FROM subjects WHERE ownerId = :ownerId")
+    suspend fun deleteForOwner(ownerId: String)
+
     @Upsert
     suspend fun upsert(subject: SubjectEntity)
 

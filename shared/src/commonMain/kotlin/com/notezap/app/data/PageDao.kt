@@ -19,6 +19,9 @@ interface PageDao {
     @Query("SELECT * FROM pages WHERE id = :id")
     fun observeById(id: String): Flow<PageEntity?>
 
+    @Query("DELETE FROM pages WHERE ownerId = :ownerId")
+    suspend fun deleteForOwner(ownerId: String)
+
     @Upsert
     suspend fun upsert(page: PageEntity)
 

@@ -20,6 +20,9 @@ interface PageRepository {
 
     suspend fun deletePage(id: String)
 
+    /** Really removes the rows, unlike [deletePage], which only hides one. */
+    suspend fun deleteAllForOwner(ownerId: String)
+
     suspend fun setRuling(
         id: String,
         ruling: Ruling,
@@ -56,6 +59,10 @@ class RoomPageRepository(private val dao: PageDao) : PageRepository {
 
     override suspend fun deletePage(id: String) {
         dao.softDelete(id, currentTimeMillis())
+    }
+
+    override suspend fun deleteAllForOwner(ownerId: String) {
+        dao.deleteForOwner(ownerId)
     }
 
     override suspend fun setRuling(

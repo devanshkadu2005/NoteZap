@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +39,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.notezap.app.auth.AuthRepository
 import com.notezap.app.auth.authCatching
+import com.notezap.app.auth.deleteAccount
+import com.notezap.app.data.PageRepository
+import com.notezap.app.data.SubjectRepository
 import com.notezap.app.theme.AppColors
 import com.notezap.app.theme.AppEasing
 import com.notezap.app.theme.AppMotion
@@ -59,13 +63,31 @@ import org.koin.compose.koinInject
 fun SettingsScreen(
     onBack: () -> Unit,
     authRepository: AuthRepository = koinInject(),
+    pageRepository: PageRepository = koinInject(),
+    subjectRepository: SubjectRepository = koinInject(),
 ) {
     val fonts = appFontFamilies()
     val scope = rememberCoroutineScope()
+    val user by authRepository.currentUser.collectAsState(initial = null)
+    var confirmDelete by remember { mutableStateOf(false) }
+    var isDeleting by remember { mutableStateOf(false) }
+    var deleteError by remember { mutableStateOf<String?>(null) }
 
     fun logOut() {
         scope.launch {
             authCatching { authRepository.signOut() }
+        }
+    }
+
+    fun deleteEverything() {
+        val userId = user?.uid ?: return
+        if (isDeleting) return
+        isDeleting = true
+        deleteError = null
+        scope.launch {
+            authCatching { deleteAccount(userId, authRepository, pageRepository, subjectRepository) }
+                .onFailure { deleteError = it.message ?: "Could not delete the account" }
+            isDeleting = false
         }
     }
 
@@ -182,7 +204,6 @@ fun SettingsScreen(
                 )
             }
 
-            val user by authRepository.currentUser.collectAsState(initial = null)
             ProfileCard(displayName = user?.displayName, email = user?.email)
 
             groups.forEach { group -> SettingsGroupSection(group) }
@@ -194,13 +215,16 @@ fun SettingsScreen(
                     variant = AppButtonVariant.Secondary,
                     modifier = Modifier.fillMaxWidth().height(56.dp),
                 )
+                deleteError?.let {
+                    Text(it, color = AppColors.penRed, fontFamily = fonts.body, fontSize = fluidSp(AppTypeScale.s0))
+                }
                 Text(
-                    text = "Delete account",
+                    text = if (isDeleting) "Deleting account…" else "Delete account",
                     modifier =
                         Modifier
                             .fillMaxWidth()
                             .height(48.dp)
-                            .clickable(onClick = {}),
+                            .clickable { confirmDelete = true },
                     color = AppColors.penRed,
                     fontFamily = fonts.body,
                     fontSize = fluidSp(AppTypeScale.s0),
@@ -216,6 +240,28 @@ fun SettingsScreen(
                 )
             }
         }
+    }
+
+    if (confirmDelete) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = { Text("Delete your account?") },
+            text = { Text("This deletes your sign-in and all your notes on this phone. This can't be undone.") },
+            confirmButton = {
+                Text(
+                    "Delete",
+                    modifier =
+                        Modifier.clickable {
+                            confirmDelete = false
+                            deleteEverything()
+                        },
+                    color = AppColors.penRed,
+                )
+            },
+            dismissButton = {
+                Text("Cancel", modifier = Modifier.clickable { confirmDelete = false })
+            },
+        )
     }
 }
 

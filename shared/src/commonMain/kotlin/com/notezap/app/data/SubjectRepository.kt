@@ -15,6 +15,9 @@ interface SubjectRepository {
     ): SubjectEntity
 
     suspend fun deleteSubject(id: String)
+
+    /** Really removes the rows, unlike [deleteSubject], which only hides one. */
+    suspend fun deleteAllForOwner(ownerId: String)
 }
 
 class RoomSubjectRepository(private val dao: SubjectDao) : SubjectRepository {
@@ -44,5 +47,9 @@ class RoomSubjectRepository(private val dao: SubjectDao) : SubjectRepository {
 
     override suspend fun deleteSubject(id: String) {
         dao.softDelete(id, currentTimeMillis())
+    }
+
+    override suspend fun deleteAllForOwner(ownerId: String) {
+        dao.deleteForOwner(ownerId)
     }
 }
