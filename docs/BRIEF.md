@@ -1,7 +1,6 @@
 # Build brief: AI study notes app (working name: `[AppName]`)
 
-Paste this whole file as your first message in Claude Code, from an empty project folder.
-Keep this file in the repo as `docs/BRIEF.md`. The folder `design-reference/` holds the
+The folder `design-reference/` holds the
 source markup of each designed screen (`.dc.html`). They need a design-tool runtime to
 render, so read them as a spec: exact colours, sizes, spacing, copy and structure.
 PNG exports of the same screens sit in `design-reference/png/` when provided.
