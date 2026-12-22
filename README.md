@@ -2,13 +2,15 @@
 
 An Android app for study notes that look handwritten on real paper. Work in progress.
 
+https://github.com/user-attachments/assets/fb818438-54ef-4acd-8e5a-5cff066d830a
+
 ![Log in, subjects and a sample note page](docs/screens.png)
 
 ## What it does
 
 You sign in, sort your notes into subjects, and create lined or blank pages that are saved on your phone.
 A page is stored as data and drawn as handwriting, so it stays sharp when you zoom in.
-Typing on a page, drawing, sync and AI-written notes are planned but not built yet. The note in the screenshot is a built-in sample.
+Typing on a page, drawing, sync and AI-written notes are planned but not built yet. The note in the video and screenshot is a built-in sample, and the login is made up.
 
 ## How it works
 
