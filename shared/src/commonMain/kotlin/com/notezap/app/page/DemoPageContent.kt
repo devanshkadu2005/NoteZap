@@ -8,7 +8,7 @@ import kotlinx.serialization.json.Json
  * Same content as design-reference/Note.dc.html's demo note, as unlaid-out
  * elements (x/y/w all 0 — [LayoutEngine] fills those in) — this is the
  * "hard-coded page JSON" M5 renders, since nothing creates real content
- * until M9's AI pipeline. Shown for any page that has no elements yet.
+ * until M9's AI pipeline. An empty page offers it as a labelled sample.
  */
 object DemoPageContent {
     fun elements(): List<Element> {

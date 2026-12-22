@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -16,8 +17,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -56,10 +59,9 @@ fun NotePageScreen(
         return
     }
 
-    val rawElements =
-        remember(currentPage.elementsJson) {
-            currentPage.elementsJson.toElements().ifEmpty { DemoPageContent.elements() }
-        }
+    val savedElements = remember(currentPage.elementsJson) { currentPage.elementsJson.toElements() }
+    var showSample by remember { mutableStateOf(false) }
+    val rawElements = if (showSample) DemoPageContent.elements() else savedElements
     val laidOutElements = remember(rawElements) { LayoutEngine.layout(rawElements) }
 
     Box(modifier = Modifier.fillMaxSize().background(AppColors.paper1)) {
@@ -83,23 +85,50 @@ fun NotePageScreen(
                 IconTile(icon = AppIcons.MoreHorizontal, contentDescription = "More options", onClick = {})
             }
 
-            Row(
-                modifier = Modifier.padding(top = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(
-                    imageVector = AppIcons.Sparkle,
-                    contentDescription = null,
-                    tint = AppColors.ink2,
-                    modifier = Modifier.height(16.dp),
-                )
+            if (currentPage.provenanceJson != null) {
+                Row(
+                    modifier = Modifier.padding(top = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(
+                        imageVector = AppIcons.Sparkle,
+                        contentDescription = null,
+                        tint = AppColors.ink2,
+                        modifier = Modifier.height(16.dp),
+                    )
+                    Text(
+                        text = "Drafted by AI",
+                        color = AppColors.ink2,
+                        fontFamily = fonts.mono,
+                        fontSize = fluidSp(AppTypeScale.sMinus1),
+                    )
+                }
+            }
+            if (savedElements.isEmpty()) {
                 Text(
-                    text = "Drafted by AI",
+                    text =
+                        if (showSample) {
+                            "This is a sample, not your notes."
+                        } else {
+                            "Empty page. Typing and drawing are not built yet."
+                        },
+                    modifier = Modifier.padding(top = 12.dp),
                     color = AppColors.ink2,
                     fontFamily = fonts.mono,
                     fontSize = fluidSp(AppTypeScale.sMinus1),
                 )
+                Box(
+                    modifier = Modifier.heightIn(min = 44.dp).clickable { showSample = !showSample },
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    Text(
+                        text = if (showSample) "Hide the sample" else "Show a sample page",
+                        color = AppColors.penBlue,
+                        fontFamily = fonts.body,
+                        fontSize = fluidSp(AppTypeScale.s0),
+                    )
+                }
             }
 
             PaperSurface(
