@@ -30,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.notezap.app.AppInfo
 import com.notezap.app.auth.AuthRepository
 import com.notezap.app.data.PageRepository
 import com.notezap.app.data.Ruling
@@ -116,7 +117,9 @@ fun HomeScreen(
                         contentDescription = "New subject",
                         onClick = { showCreateSubject = true },
                     )
-                    IconTile(icon = AppIcons.Search, contentDescription = "Search notes", onClick = onSearch)
+                    if (AppInfo.SHOW_UNFINISHED) {
+                        IconTile(icon = AppIcons.Search, contentDescription = "Search notes", onClick = onSearch)
+                    }
                 }
             }
 

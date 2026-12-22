@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.notezap.app.AppInfo
 import com.notezap.app.auth.AuthRepository
 import com.notezap.app.auth.authCatching
 import com.notezap.app.auth.deleteAccount
@@ -206,7 +207,7 @@ fun SettingsScreen(
 
             ProfileCard(displayName = user?.displayName, email = user?.email)
 
-            groups.forEach { group -> SettingsGroupSection(group) }
+            if (AppInfo.SHOW_UNFINISHED) groups.forEach { group -> SettingsGroupSection(group) }
 
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 AppButton(
@@ -230,14 +231,16 @@ fun SettingsScreen(
                     fontSize = fluidSp(AppTypeScale.s0),
                     textAlign = TextAlign.Center,
                 )
-                Text(
-                    text = "Version [0.0.0]",
-                    modifier = Modifier.fillMaxWidth(),
-                    color = AppColors.ink2,
-                    fontFamily = fonts.mono,
-                    fontSize = fluidSp(AppTypeScale.sMinus1),
-                    textAlign = TextAlign.Center,
-                )
+                if (AppInfo.SHOW_UNFINISHED) {
+                    Text(
+                        text = "Version [0.0.0]",
+                        modifier = Modifier.fillMaxWidth(),
+                        color = AppColors.ink2,
+                        fontFamily = fonts.mono,
+                        fontSize = fluidSp(AppTypeScale.sMinus1),
+                        textAlign = TextAlign.Center,
+                    )
+                }
             }
         }
     }
@@ -272,7 +275,7 @@ private fun ProfileCard(
 ) {
     val fonts = appFontFamilies()
     val name = displayName?.takeIf { it.isNotBlank() } ?: "Your profile"
-    AppCard(onClick = {}, modifier = Modifier.fillMaxWidth()) {
+    AppCard(modifier = Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Box(
                 modifier = Modifier.size(56.dp).background(AppColors.lavender, CircleShape),
@@ -293,7 +296,7 @@ private fun ProfileCard(
                     fontSize = fluidSp(AppTypeScale.s1),
                 )
                 Text(
-                    email ?: "[your email]",
+                    email.orEmpty(),
                     color = AppColors.ink2,
                     fontFamily = fonts.mono,
                     fontSize = fluidSp(AppTypeScale.sMinus1),

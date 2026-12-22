@@ -250,12 +250,14 @@ fun LoginScreen(
                     variant = AppButtonVariant.Secondary,
                     modifier = Modifier.weight(1f).height(52.dp),
                 )
-                AppButton(
-                    text = "Apple",
-                    onClick = {},
-                    variant = AppButtonVariant.Secondary,
-                    modifier = Modifier.weight(1f).height(52.dp),
-                )
+                if (AppInfo.SHOW_UNFINISHED) {
+                    AppButton(
+                        text = "Apple",
+                        onClick = {},
+                        variant = AppButtonVariant.Secondary,
+                        modifier = Modifier.weight(1f).height(52.dp),
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.weight(1f))
@@ -270,14 +272,17 @@ fun LoginScreen(
                     fontSize = fluidSp(AppTypeScale.s0),
                 )
             }
-            Text(
-                text = "By continuing you agree to the Terms and Privacy Policy.",
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                color = AppColors.ink2,
-                fontFamily = fonts.mono,
-                fontSize = 12.sp,
-                textAlign = TextAlign.Center,
-            )
+            // Neither document is written yet.
+            if (AppInfo.SHOW_UNFINISHED) {
+                Text(
+                    text = "By continuing you agree to the Terms and Privacy Policy.",
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    color = AppColors.ink2,
+                    fontFamily = fonts.mono,
+                    fontSize = 12.sp,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }
