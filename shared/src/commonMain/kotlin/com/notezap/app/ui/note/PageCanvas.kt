@@ -32,7 +32,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.TextUnitType
 import com.notezap.app.data.Element
 import com.notezap.app.data.Ruling
 import com.notezap.app.page.PageGeometry
@@ -59,10 +58,11 @@ private fun markerColor(marker: String?): Color? =
         else -> null
     }
 
-private fun sp(
+/** Font size in page units, so text keeps its size relative to the ruled lines on every screen. */
+private fun DrawScope.sp(
     units: Float,
     unitScale: Float,
-): TextUnit = TextUnit(units * unitScale, TextUnitType.Sp)
+): TextUnit = (units * unitScale).toSp()
 
 /**
  * Per-type content height, in page units. Mirrors [com.notezap.app.page.LayoutEngine]'s own

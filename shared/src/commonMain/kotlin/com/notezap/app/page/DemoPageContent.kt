@@ -34,15 +34,22 @@ object DemoPageContent {
             updatedAt = 0L,
         )
 
+        // A bowl-shaped loss curve. y grows downwards, so the minimum is the largest y.
+        val valley =
+            (0..16).map { i ->
+                val x = i / 16f
+                listOf(4f + 92f * x, 14f + 280f * x * (1f - x))
+            }
         val curve =
             CurveDiagram(
-                points = listOf(listOf(3f, 85f), listOf(50f, 27f), listOf(97f, 85f)),
-                markers = listOf(listOf(15f, 55f), listOf(30f, 28f), listOf(43f, 17f)),
+                points = valley,
+                // Steps from "start" towards the bottom, each point on the curve.
+                markers = listOf(valley[2], valley[4], valley[6]),
                 labels =
                     listOf(
-                        DiagramLabel(50f, 10f, "loss vs weight"),
-                        DiagramLabel(18f, 32f, "start"),
-                        DiagramLabel(50f, 95f, "min!", color = "green"),
+                        DiagramLabel(50f, 6f, "loss vs weight"),
+                        DiagramLabel(24f, 28f, "start"),
+                        DiagramLabel(50f, 87f, "min!", color = "green"),
                     ),
             )
         val diagramJson = Json.encodeToString(curve)
