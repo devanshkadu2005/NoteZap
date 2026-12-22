@@ -16,6 +16,8 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
+      # The real Firebase file is not in the repo; the example is enough to compile.
+      - run: cp androidApp/google-services.json.example androidApp/google-services.json
       - run: ./gradlew ktlintCheck
       - run: ./gradlew allTests
       - run: ./gradlew :androidApp:assembleDebug
