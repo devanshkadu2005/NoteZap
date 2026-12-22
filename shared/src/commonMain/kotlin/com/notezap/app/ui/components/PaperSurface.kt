@@ -53,7 +53,8 @@ fun PaperSurface(
             label = "contentOffset",
         )
 
-    Box(modifier = modifier) {
+    // Passes the caller's minimum size down; without it the surface shrinks to its text.
+    Box(modifier = modifier, propagateMinConstraints = true) {
         Box(
             modifier =
                 Modifier
@@ -69,6 +70,7 @@ fun PaperSurface(
                     .clip(shape)
                     .background(background)
                     .border(AppShape.borderWidth, borderColor, shape),
+            propagateMinConstraints = true,
         ) {
             content()
         }
