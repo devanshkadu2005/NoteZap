@@ -4,14 +4,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.notezap.app.auth.AuthRepository
+import com.notezap.app.auth.AuthUser
 import com.notezap.app.theme.AppColors
 import com.notezap.app.ui.auth.ForgotPasswordScreen
 import com.notezap.app.ui.auth.LoginScreen
@@ -21,10 +24,11 @@ import com.notezap.app.ui.home.HomeScreen
 import com.notezap.app.ui.home.SubjectPagesScreen
 import com.notezap.app.ui.note.NotePageScreen
 import com.notezap.app.ui.settings.SettingsScreen
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
-private object Routes {
+internal object Routes {
     const val LOGIN = "login"
     const val SIGN_UP = "signUp"
     const val FORGOT_PASSWORD = "forgotPassword"
@@ -37,17 +41,35 @@ private object Routes {
     fun subjectPages(subjectId: String) = "subjectPages/$subjectId"
 
     fun notePage(pageId: String) = "notePage/$pageId"
+
+    /** Screens that make sense without a signed-in user. */
+    val signedOut = setOf(LOGIN, SIGN_UP, FORGOT_PASSWORD)
 }
+
+/** Where a user belongs right after app start or log in. */
+internal fun routeFor(user: AuthUser?): String =
+    when {
+        user == null -> Routes.LOGIN
+        !user.isEmailVerified -> Routes.VERIFY_EMAIL
+        else -> Routes.HOME
+    }
 
 @Composable
 fun AppNavHost(
     navController: NavHostController = rememberNavController(),
     authRepository: AuthRepository = koinInject(),
 ) {
-    val isSignedIn by authRepository.currentUser.map { it != null }.collectAsState(initial = null)
-    val startDestination = isSignedIn
+    val scope = rememberCoroutineScope()
+    // Read once. If this followed the live auth state, creating an account would rebuild the
+    // graph and close the sign-up screen before it had sent the verification email.
+    val startDestination by produceState<String?>(initialValue = null) {
+        value = routeFor(authRepository.currentUser.first())
+    }
+    val startRoute = startDestination
 
-    if (startDestination == null) {
+    fun goTo(route: String) = navController.navigate(route) { popUpTo(0) { inclusive = true } }
+
+    if (startRoute == null) {
         // Waiting on Firebase's initial auth-state callback.
         Box(modifier = Modifier.fillMaxSize().background(AppColors.paper1))
         return
@@ -55,13 +77,11 @@ fun AppNavHost(
 
     NavHost(
         navController = navController,
-        startDestination = if (startDestination) Routes.HOME else Routes.LOGIN,
+        startDestination = startRoute,
     ) {
         composable(Routes.LOGIN) {
             LoginScreen(
-                onLogIn = {
-                    navController.navigate(Routes.HOME) { popUpTo(Routes.LOGIN) { inclusive = true } }
-                },
+                onLogIn = { scope.launch { goTo(routeFor(authRepository.currentUser.first())) } },
                 onCreateAccount = { navController.navigate(Routes.SIGN_UP) },
                 onForgotPassword = { navController.navigate(Routes.FORGOT_PASSWORD) },
             )
@@ -69,7 +89,7 @@ fun AppNavHost(
         composable(Routes.SIGN_UP) {
             SignUpScreen(
                 onBack = { navController.popBackStack() },
-                onCreateAccount = { navController.navigate(Routes.VERIFY_EMAIL) },
+                onCreateAccount = { goTo(Routes.VERIFY_EMAIL) },
                 onLogIn = { navController.popBackStack() },
             )
         }
@@ -80,11 +100,7 @@ fun AppNavHost(
             )
         }
         composable(Routes.VERIFY_EMAIL) {
-            VerifyEmailScreen(
-                onBackToLogin = {
-                    navController.navigate(Routes.LOGIN) { popUpTo(0) { inclusive = true } }
-                },
-            )
+            VerifyEmailScreen()
         }
         composable(Routes.HOME) {
             HomeScreen(
@@ -94,15 +110,7 @@ fun AppNavHost(
             )
         }
         composable(Routes.SETTINGS) {
-            SettingsScreen(
-                onBack = { navController.popBackStack() },
-                onLogOut = {
-                    navController.navigate(Routes.LOGIN) { popUpTo(0) { inclusive = true } }
-                },
-                onDeleteAccount = {
-                    navController.navigate(Routes.LOGIN) { popUpTo(0) { inclusive = true } }
-                },
-            )
+            SettingsScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.SUBJECT_PAGES) { backStackEntry ->
             val subjectId = backStackEntry.arguments?.getString("subjectId").orEmpty()
@@ -118,6 +126,13 @@ fun AppNavHost(
                 pageId = pageId,
                 onBack = { navController.popBackStack() },
             )
+        }
+    }
+
+    // One place handles every way of being signed out: log out, account deletion, expired session.
+    LaunchedEffect(navController) {
+        authRepository.currentUser.collect { user ->
+            if (user == null && navController.currentDestination?.route !in Routes.signedOut) goTo(Routes.LOGIN)
         }
     }
 }

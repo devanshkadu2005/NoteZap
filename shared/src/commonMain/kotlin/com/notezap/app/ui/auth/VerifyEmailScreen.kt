@@ -34,10 +34,7 @@ import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
 @Composable
-fun VerifyEmailScreen(
-    onBackToLogin: () -> Unit,
-    authRepository: AuthRepository = koinInject(),
-) {
+fun VerifyEmailScreen(authRepository: AuthRepository = koinInject()) {
     val fonts = appFontFamilies()
     val scope = rememberCoroutineScope()
     var statusMessage by remember { mutableStateOf<String?>(null) }
@@ -55,7 +52,6 @@ fun VerifyEmailScreen(
     fun backToLogin() {
         scope.launch {
             authCatching { authRepository.signOut() }
-            onBackToLogin()
         }
     }
 
@@ -76,7 +72,7 @@ fun VerifyEmailScreen(
                 textAlign = TextAlign.Center,
             )
             Text(
-                text = "We sent a verification link to $email. Open it to activate your account.",
+                text = "We sent a verification link to $email. Open it, then log in again.",
                 modifier = Modifier.padding(top = 8.dp),
                 color = AppColors.ink1,
                 fontFamily = fonts.body,

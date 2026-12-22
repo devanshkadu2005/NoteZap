@@ -58,8 +58,6 @@ import org.koin.compose.koinInject
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
-    onLogOut: () -> Unit,
-    onDeleteAccount: () -> Unit,
     authRepository: AuthRepository = koinInject(),
 ) {
     val fonts = appFontFamilies()
@@ -68,7 +66,6 @@ fun SettingsScreen(
     fun logOut() {
         scope.launch {
             authCatching { authRepository.signOut() }
-            onLogOut()
         }
     }
 
@@ -203,7 +200,7 @@ fun SettingsScreen(
                         Modifier
                             .fillMaxWidth()
                             .height(48.dp)
-                            .clickable(onClick = onDeleteAccount),
+                            .clickable(onClick = {}),
                     color = AppColors.penRed,
                     fontFamily = fonts.body,
                     fontSize = fluidSp(AppTypeScale.s0),
