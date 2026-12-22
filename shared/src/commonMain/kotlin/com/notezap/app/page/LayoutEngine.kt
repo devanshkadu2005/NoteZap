@@ -28,8 +28,7 @@ fun estimatedTextHeight(text: String?): Float {
  * ruled-line grid, small deterministic rotation so the page reads as handwritten
  * without jumping between re-layouts (§8.3). Pure and platform-independent on
  * purpose — no Compose/text-measurement dependency — so it's unit-testable without
- * a rendering environment; see [[project-paparazzi-kmp-broken]] for why that matters
- * here.
+ * a rendering environment.
  */
 object LayoutEngine {
     fun layout(elements: List<Element>): List<Element> {

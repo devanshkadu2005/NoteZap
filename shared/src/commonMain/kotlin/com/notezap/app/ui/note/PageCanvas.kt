@@ -66,8 +66,8 @@ private fun sp(
 
 /**
  * Per-type content height, in page units. Mirrors [com.notezap.app.page.LayoutEngine]'s own
- * size table (kept as a separate table on purpose: layout must stay pure/testable, see
- * [[project-paparazzi-kmp-broken]]) but shares [estimatedTextHeight] for wrapping text so the
+ * size table (kept as a separate table on purpose: layout must stay
+ * pure/testable) but shares [estimatedTextHeight] for wrapping text so the
  * two never disagree on how tall a long bullet/caption actually is.
  */
 private fun renderHeight(element: Element): Float =
